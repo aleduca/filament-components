@@ -18,6 +18,10 @@
 
     </div> --}}
 
+    <div class="w-1/2">
+      @livewire(Filament\Widgets\AccountWidget::class)
+    </div>
+
       <x-filament::section
         heading="Dashboard Components"
         description="Exemplos da documentação do Filament"
@@ -40,7 +44,7 @@
                 </div>
 
                 <div class="mt-3 text-3xl font-bold">
-                    120
+                    {{ $statistics['posts'] }}
                 </div>
             </div>
 
@@ -58,7 +62,7 @@
                 </div>
 
                 <div class="mt-3 text-3xl font-bold">
-                    35
+                    {{ $statistics['users'] }}
                 </div>
             </div>
 
@@ -76,7 +80,7 @@
                 </div>
 
                 <div class="mt-3 text-3xl font-bold">
-                    12
+                    {{ $statistics['categories'] }}
                 </div>
             </div>
 
@@ -86,51 +90,34 @@
 
     <x-filament::section
         heading="Últimos Posts"
-        class="mt-6"
         description="Lista dos últimos posts"
         icon="heroicon-o-pencil"
     >
 
         <div class="space-y-4">
 
+          @foreach ($posts as $post)
             <div class="flex items-center gap-3">
 
                 <x-filament::avatar
-                    src="https://i.pravatar.cc/150?img=1"
+                    src="{{ $post->user->avatar->path }}"
                     size="sm"
                 />
 
                 <span>
-                    Laravel 12
+                    {{ $post->title }}
                 </span>
 
             </div>
+            @endforeach
 
-            <div class="flex items-center gap-3">
-
-                <x-filament::avatar
-                    src="https://i.pravatar.cc/150?img=2"
-                    size="sm"
-                />
-
-                <span>
-                    Filament Components
-                </span>
-
+            <div class="mt-6">
+              <x-filament::pagination :paginator="$posts"
+              :page-options="[5, 10, 20, 50, 100, 'all']"
+              current-page-option-property="perPage"
+               />
             </div>
 
-            <div class="flex items-center gap-3">
-
-                <x-filament::avatar
-                    src="https://i.pravatar.cc/150?img=3"
-                    size="sm"
-                />
-
-                <span>
-                    Livewire na Prática
-                </span>
-
-            </div>
 
         </div>
 
@@ -138,7 +125,6 @@
 
     <x-filament::section
         heading="Ações Rápidas"
-        class="mt-6"
     >
 
         <div class="flex flex-wrap gap-3">

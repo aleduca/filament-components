@@ -77,10 +77,10 @@ class AdminPanelProvider extends PanelProvider
 			])
 			->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
 			->widgets([
-				AccountWidget::class,
-				Stats::class,
-				LatestUsers::class,
-				PublishedPostsChart::class,
+				// AccountWidget::class,
+				// Stats::class,
+				// LatestUsers::class,
+				// PublishedPostsChart::class,
 				// FilamentInfoWidget::class,
 			])
 			->middleware([
