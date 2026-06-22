@@ -97,23 +97,30 @@
         <div class="space-y-4">
 
           @foreach ($posts as $post)
-            <div class="flex items-center gap-3">
+             <div class="flex items-center justify-between" wire:key="{{ $post->id }}">
+                <div class="flex items-center gap-3">
 
-                <x-filament::avatar
-                    src="{{ $post->user->avatar->path }}"
-                    size="sm"
-                />
+                  <x-filament::avatar
+                      src="{{ $post->user->avatar->path }}"
+                      size="sm"
+                  />
 
-                <span>
-                    {{ $post->title }}
-                </span>
+                  <span>
+                      {{ $post->title }}
+                  </span>
 
-            </div>
+              </div>
+              <div>
+                {{ ($this->viewPost)(['post' => $post->id]) }}
+                @if (($this->deletePost)(['post' => $post->id])->isVisible())
+                {{ ($this->deletePost)(['post' => $post->id]) }}
+                @endif
+              </div>
+             </div>
             @endforeach
 
             <div class="mt-6">
               <x-filament::pagination :paginator="$posts"
-              :page-options="[5, 10, 20, 50, 100, 'all']"
               current-page-option-property="perPage"
                />
             </div>
@@ -129,15 +136,15 @@
 
         <div class="flex flex-wrap gap-3">
 
-            <x-filament::button>
+            <x-filament::button icon="heroicon-o-finger-print" iconPosition="after">
                 Novo Post
             </x-filament::button>
 
-            <x-filament::button color="gray">
+            <x-filament::button color="gray" badge="Teste" badgeColor="success">
                 Usuários
             </x-filament::button>
 
-            <x-filament::button color="warning">
+            <x-filament::button color="warning" wire:click="someAction(10)">
                 Relatórios
             </x-filament::button>
 
