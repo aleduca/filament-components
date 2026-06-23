@@ -13,6 +13,7 @@ use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Computed;
 use Livewire\WithPagination;
 use Override;
 
@@ -20,7 +21,7 @@ class Dashboard extends Page
 {
 	use WithPagination;
 
-	// protected string $view = 'filament.pages.dashboard';
+	protected string $view = 'filament.pages.dashboard';
 
 	public int|string $perPage = 10;
 
@@ -100,17 +101,33 @@ class Dashboard extends Page
 		});
 	}
 
-	#[Override]
-	public function render(): View
+	#[Computed()]
+	public function statistics()
 	{
-		$posts = Post::latest()->with('user.avatar')->simplePaginate($this->perPage);
-
-		$statistics = [
+		return  [
 			'users' => User::count(),
 			'posts' => Post::count(),
 			'categories' => Category::count(),
 		];
-
-		return view('filament.pages.dashboard', compact('posts', 'statistics'))->layout($this->getLayout());
 	}
+
+	#[Computed()]
+	public function posts()
+	{
+		return Post::latest()->with('user.avatar')->simplePaginate($this->perPage);
+	}
+
+	// #[Override]
+	// public function render(): View
+	// {
+	// 	$posts = Post::latest()->with('user.avatar')->simplePaginate($this->perPage);
+
+	// 	$statistics = [
+	// 		'users' => User::count(),
+	// 		'posts' => Post::count(),
+	// 		'categories' => Category::count(),
+	// 	];
+
+	// 	return view('filament.pages.dashboard', compact('posts', 'statistics'))->layout($this->getLayout());
+	// }
 }
